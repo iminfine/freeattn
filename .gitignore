@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Training outputs
+ckpt.pt
+*.pt
+*.pth
+*.bin
+gpt2-*/
+checkpoints/
+logs/
+wandb/
+
+# Generated figures / papers
+*.pdf
+*.png
+*.jpg
+*.jpeg
+

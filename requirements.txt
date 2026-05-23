@@ -1,0 +1,8 @@
+torch
+torchvision
+tiktoken
+wandb
+datasets
+transformers
+matplotlib
+seaborn
