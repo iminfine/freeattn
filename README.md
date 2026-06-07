@@ -230,6 +230,21 @@ weights through Figshare:
 
 All released LSSAR checkpoints use `p=15`.
 
+
+## FAQ
+
+### Does LSSAR produce exact zero attention weights?
+
+**Yes.** Unlike pure Softplus attention which remains fully dense, LSSAR introduces a **Shift-ReLU gate** in its re-weighting stage:
+
+$$g_{ij} = \text{ReLU}(a_{ij} \cdot N - 1)^p$$
+
+Since it uses the `ReLU` activation, any normalised attention score $a_{ij}$ that falls below the uniform baseline $1/N$ is mapped to **exactly 0**. Depending on the choice of $p$, LSSAR typically achieves **50% to 90% attention sparsity**.
+
+### Why do some papers, such as TDA (ACL 2026, [arXiv:2601.12145](https://arxiv.org/abs/2601.12145)), report LSSAR as dense (0% sparsity)?
+
+This is a factual error in the TDA paper. If a benchmark reports LSSAR as having 0% sparsity and performing worse than Softmax, it indicates an **incomplete or buggy implementation** that omitted the Shift-ReLU gate (i.e., only implementing the Softplus activation) or misconfigured the threshold, causing it to degrade to dense attention. For a correct implementation, please refer to the official codebase in this repository.
+
 ## Citation
 
 If you use this code or method, please cite:
