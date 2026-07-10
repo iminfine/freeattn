@@ -241,9 +241,24 @@ $$g_{ij} = \text{ReLU}(a_{ij} \cdot N - 1)^p$$
 
 Since it uses the `ReLU` activation, any normalised attention score $a_{ij}$ that falls below the uniform baseline $1/N$ is mapped to **exactly 0**. Depending on the choice of $p$, LSSAR typically achieves **50% to 90% attention sparsity**.
 
-### Why do some papers, such as TDA (ACL 2026, [arXiv:2601.12145](https://arxiv.org/abs/2601.12145)), report LSSAR as dense (0% sparsity)?
+### Why did the TDA paper initially report LSSAR as dense (0% sparsity)?
 
-This is a factual error in the TDA paper. If a benchmark reports LSSAR as having 0% sparsity and performing worse than Softmax, it indicates an **incomplete or buggy implementation** that omitted the Shift-ReLU gate (i.e., only implementing the Softplus activation) or misconfigured the threshold, causing it to degrade to dense attention. For a correct implementation, please refer to the official codebase in this repository.
+The authors of TDA clarified in [Issue #2](https://github.com/snap-research/TDA/issues/2#issuecomment-4923680234)
+that the row labelled `LSSAR` in their comparison actually implemented LSSA,
+not full LSSAR. Their implementation included the Softplus attention stage and
+L1 normalisation, but omitted LSSAR's Shift-ReLU re-weighting gate. The reported
+0% sparsity therefore applies to LSSA, and the corresponding performance
+comparison should not be interpreted as a comparison against full LSSAR. In
+particular, the 0% sparsity and the weaker performance reported for that row
+are properties of the LSSA entry in the TDA table, not evidence that full LSSAR
+is dense or inferior. The authors acknowledged the nomenclature error and
+stated that they will correct it in a revision.
+
+LSSAR is a stronger and more complete baseline than LSSA because it adds the
+re-weighting stage that produces exact zeros. The published TDA comparison
+therefore does not establish whether TDA outperforms full LSSAR: a direct,
+apples-to-apples comparison remains an open empirical question for future
+work.
 
 ## Citation
 
